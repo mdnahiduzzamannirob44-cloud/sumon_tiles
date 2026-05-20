@@ -1,0 +1,541 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sumon Tiles & Sanitary House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+      font-family:'Poppins',sans-serif;
+    }
+
+    body{
+      background:#0f172a;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    header{
+      min-height:100vh;
+      background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.7)),
+      url('https://symboleo.com/wp-content/uploads/space_saving_bed_designs_iwi8y.jpg');
+      background-size:cover;
+      background-position:center;
+      position:relative;
+      background-attachment: fixed;
+    }
+
+    nav{
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:25px 8%;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(10px);
+      background:rgba(15,23,42,.55);
+    }
+
+    .logo{
+      font-size:28px;
+      font-weight:800;
+      color:#38bdf8;
+    }
+
+    .menu{
+      display:flex;
+      gap:25px;
+    }
+
+    .menu a{
+      text-decoration:none;
+      color:white;
+      font-weight:500;
+      transition:.3s;
+    }
+
+    .menu a:hover{
+      color:#38bdf8;
+    }
+
+    .hero{
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      text-align:center;
+      height:100vh;
+      padding:20px;
+    }
+
+    .hero h1{
+      font-size:70px;
+      max-width:900px;
+      line-height:1.1;
+      margin-bottom:20px;
+    }
+
+    .hero p{
+      max-width:800px;
+      font-size:20px;
+      color:#d1d5db;
+      margin-bottom:30px;
+    }
+
+    .btn{
+      padding:15px 35px;
+      background:#38bdf8;
+      color:#000;
+      border:none;
+      border-radius:50px;
+      font-size:18px;
+      font-weight:700;
+      cursor:pointer;
+      transition:.4s;
+      text-decoration:none;
+    }
+
+    .btn:hover{
+      transform:translateY(-5px);
+      box-shadow:0 10px 25px rgba(56,189,248,.4);
+    }
+
+    section{
+      padding:90px 8%;
+    }
+
+    .title{
+      text-align:center;
+      margin-bottom:60px;
+    }
+
+    .title h2{
+      font-size:50px;
+      margin-bottom:10px;
+      color:#38bdf8;
+    }
+
+    .title p{
+      color:#cbd5e1;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:30px;
+    }
+
+    .card{
+      background:#1e293b;
+      border-radius:25px;
+      overflow:hidden;
+      transition:.4s;
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 15px 30px rgba(0,0,0,.4);
+    }
+
+    .card img{
+      width:100%;
+      height:240px;
+      object-fit:cover;
+    }
+
+    .card-content{
+      padding:25px;
+    }
+
+    .card-content h3{
+      margin-bottom:10px;
+      font-size:25px;
+    }
+
+    .card-content p{
+      color:#cbd5e1;
+      line-height:1.7;
+    }
+
+    .brands{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+      gap:25px;
+      margin-top:50px;
+    }
+
+    .brand-box{
+      background:#1e293b;
+      border-radius:20px;
+      padding:25px;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+      transition:.4s;
+      border:1px solid rgba(255,255,255,.07);
+    }
+
+    .brand-box:hover{
+      transform:scale(1.05);
+      background:#334155;
+    }
+
+    .brand-box img{
+      width:90px;
+      height:90px;
+      object-fit:contain;
+      margin-bottom:15px;
+      background:white;
+      padding:10px;
+      border-radius:15px;
+    }
+
+    .branch-section{
+      background:#111827;
+      border-radius:30px;
+      text-align:center;
+      padding:70px 30px;
+    }
+
+    .branch-boxes{
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:40px;
+      margin-top: 50px;
+    }
+
+    .branch{
+      background:#1e293b;
+      padding:35px;
+      border-radius:25px;
+      width:320px;
+      transition:.4s;
+    }
+
+    .branch:hover{
+      transform:translateY(-8px);
+    }
+
+    .branch h3{
+      color:#38bdf8;
+      margin-bottom:15px;
+      font-size:28px;
+    }
+
+    footer{
+      padding:30px;
+      text-align:center;
+      background:#020617;
+      color:#94a3b8;
+      font-size:16px;
+    }
+
+    .floating{
+      position:fixed;
+      bottom:25px;
+      right:25px;
+      background:#38bdf8;
+      color:black;
+      width:60px;
+      height:60px;
+      border-radius:50%;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      font-size:28px;
+      cursor:pointer;
+      box-shadow:0 10px 25px rgba(56,189,248,.4);
+    }
+
+    @media(max-width:768px){
+      .hero h1{
+        font-size:42px;
+      }
+
+      .hero p{
+        font-size:16px;
+      }
+
+      .menu{
+        display:none;
+      }
+    }
+
+
+  
+    .card{
+    width:360px;
+    padding:30px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border:1px solid rgba(255,255,255,0.2);
+    box-shadow:0 10px 35px rgba(0,0,0,0.5);
+    text-align:center;
+    color:white;
+    position:relative;
+    overflow:hidden;
+}
+
+.card1::before{
+    content:'';
+    position:absolute;
+    width:180px;
+    height:180px;
+    background:#00c6ff;
+    border-radius:50%;
+    top:-60px;
+    right:-60px;
+    opacity:0.4;
+}
+
+.card1::after{
+    content:'';
+    position:absolute;
+    width:140px;
+    height:140px;
+    background:#ff00cc;
+    border-radius:50%;
+    bottom:-50px;
+    left:-40px;
+    opacity:0.3;
+}
+
+.owner{
+    position:relative;
+    z-index:1;
+}
+
+.owner h1{
+    font-size:28px;
+    margin-bottom:10px;
+}
+
+.owner p{
+    font-size:15px;
+    color:#ddd;
+    margin:8px 0;
+}
+
+.line{
+    width:80px;
+    height:4px;
+    background:#00e5ff;
+    margin:15px auto;
+    border-radius:10px;
+}
+
+.btn{
+    display:inline-block;
+    margin-top:20px;
+    padding:12px 25px;
+    background:linear-gradient(45deg,#00c6ff,#0072ff);
+    border:none;
+    border-radius:30px;
+    color:white;
+    text-decoration:none;
+    font-size:15px;
+    transition:.3s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.4);
+}
+
+.btn:hover{
+    transform:scale(1.08);
+}
+
+.glow{
+    animation:glow 2s infinite alternate;
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 5px #00e5ff;
+    }
+    to{
+        text-shadow:0 0 20px #00e5ff;
+    }
+}
+  </style></head>
+<body>  <header>
+    <nav>
+      <div class="logo">Sumon Tiles</div><div class="menu">
+    <a href="#products">Products</a>
+    <a href="#brands">Brands</a>
+    <a href="#branches">Branches</a>
+  
+  </div>
+</nav>
+
+<div class="hero">
+  <h1>Sumon Tiles & Sanitary House</h1>
+  <p>
+    Discover luxury floor tiles, wall tiles, sanitary products, putty,
+    sandpaper, Vixol and modern home finishing materials with stylish
+    designs and trusted quality.
+  </p>
+
+  <a href="#products" class="btn">Explore Now</a>
+</div>
+
+  </header>  <section id="products">
+    <div class="title">
+      <h2>Our Products</h2>
+      <p>Modern Design • Premium Quality • Trusted Service</p>
+    </div><div class="grid">
+
+  <div class="card">
+    <img src="https://www.simpolo.net/images/products/sub-products/01_edl-1155-preview.jpg" alt="Floor Tiles">
+    <div class="card-content">
+      <h3>Floor Tiles</h3>
+      <p>
+        Stylish and durable floor tiles available in multiple colors,
+        textures and premium finishing.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://www.orientbell.com/media/850x450_Pix_H.jpg" alt="Wall Tiles">
+    <div class="card-content">
+      <h3>Wall Tiles</h3>
+      <p>
+        Elegant wall tiles for bathrooms, kitchens and modern interior
+        decoration.
+      </p>
+    </div>
+  </div>
+
+  <div class="card">
+    <img src="https://tse1.mm.bing.net/th/id/OIP.T7dGCU9KobxhnzlSUapdDgHaEK?cb=thfc1falcon&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Sanitary">
+    <div class="card-content">
+      <h3>Sanitary Products</h3>
+      <p>
+        Modern sanitary accessories and premium bathroom solutions for
+        your dream home.
+      </p>
+    </div>
+  </div>
+
+</div>
+
+  </section>  <section id="brands">
+    <div class="title">
+      <h2>Top Brands Available</h2>
+      <p>Trusted Local & International Companies</p>
+    </div><div class="brands">
+
+  <div class="brand-box">
+    <img src="https://tse1.mm.bing.net/th/id/OIP.zzdkkQA8tvjLb2U2tGYsLgHaFj?cb=thfc1falcon&pid=ImgDet&w=474&h=355&rs=1&o=7&rm=3">
+    <h3>RAK</h3>
+  </div>
+
+  <div class="brand-box">
+    <img src="https://i.ytimg.com/vi/T2uqx9WjjSc/hq2.jpg">
+    <h3>DBL</h3>
+  </div>
+
+  <div class="brand-box">
+    <img src="https://tse3.mm.bing.net/th/id/OIP.N_yjTw22SytWKKAJYxxP-AAAAA?cb=thfc1falcon&rs=1&pid=ImgDetMain&o=7&rm=3">
+    <h3>Akij</h3>
+  </div>
+
+  <div class="brand-box">
+    <img src="https://dailyasianage.com/library/1632077749_6.jpg">
+    <h3>Roma</h3>
+  </div>
+
+  <div class="brand-box">
+    <img src="https://tse2.mm.bing.net/th/id/OIP.ZoVuQk2hhayR_kIWOF-MAQAAAA?cb=thfc1falcon&rs=1&pid=ImgDetMain&o=7&rm=3">
+    <h3>Hua Thai</h3>
+  </div>
+
+
+</div>
+
+  </section>  <section id="branches">
+    <div class="branch-section">
+      <div class="title">
+        
+  <img src="https://thf.bing.com/th/id/OIP.rRAgoTcX3FunWbk81y51twHaFj?w=262&h=196&c=7&r=0&o=7&cb=thfc1falcon&dpr=1.3&pid=1.7&rm=3"  >
+        <h2>Our Branches</h2>
+        <p>Visit Our Showrooms in Alamdanga</p>
+      </div><div class="branch-boxes">
+
+    <div class="branch">
+    
+
+        <h3>Old Bus Stand</h3>
+      <p>
+        Premium tiles, sanitary products and home finishing materials with
+        trusted customer service.
+      </p>
+    </div>
+
+    <div class="branch">
+      <h3>Amamdodham Road</h3>
+      <p>
+        Modern collections of wall tiles, floor tiles and stylish sanitary
+        accessories.
+      </p>
+    </div>
+
+  </div>
+</div>
+
+        <h2 style=" color:#2e72c6; text-align: center; font-size: 30px;"> Owner </h2>
+Owner
+      <div class="card6">
+    <div class="owner">
+        <h1 class="glow">MD Shamsuzzaman Sumon</h1>
+        <div class="line"></div>
+
+        <p>📍 Alamdanga, Chuadanga, Bangladesh</p>
+        <p>📞 +8801712544868</p>
+        <p>📞 +8801937859547</p>
+
+       <a href="tel:+8801712544868" class="btn">Contact Owner</a>
+    </div>
+</div>
+
+<script>
+function showMsg(){
+    alert("Welcome! Contact Owner: MD Shamsuzzaman Sumon");
+}
+</script>
+
+
+
+
+
+</section>  <footer>
+    © 2026 Sumon Tiles & Sanitary House | Made by 𖤍 Nirob.exe Developer
+  </footer>  <div class="floating" onclick="scrollToTop()">↑</div>  <script>
+    function scrollToTop(){
+      window.scrollTo({
+        top:0,
+        behavior:'smooth'
+      });
+    }
+
+    window.addEventListener('scroll',()=>{
+      const nav=document.querySelector('nav');
+
+      if(window.scrollY>50){
+        nav.style.background='rgba(2,6,23,.95)';
+      }
+      else{
+        nav.style.background='rgba(15,23,42,.55)';
+      }
+    })
+  </script></body>
+</html>
